@@ -19,6 +19,7 @@ baseurl: ""
 
 # ── Redes y contacto ─────────────────────────────────────────
 substack_url: "https://microequityresearch.substack.com"   # [EDITAR]
+newsletter_url: "https://microequityresearch.substack.com/subscribe"
 twitter_url: "https://x.com/MicroEqResearch"         # [EDITAR]
 twitter:
   username: MicroEqResearch                          # [EDITAR] sin @ (para Twitter cards)

@@ -10,6 +10,12 @@
   const pageSize = 25;
   const capKey = 'mer-company-caps';
   const savedKey = 'mer-saved-companies';
+  const publicFilters = balances ? [
+    ['search', 'q', ''], ['preset', 'screen', 'positive'], ['exchange', 'exchange', ''],
+    ['maxAssets', 'max-assets', ''], ['sort', 'sort', 'assets']
+  ] : [
+    ['search', 'q', ''], ['preset', 'form', 'initial'], ['days', 'days', '30']
+  ];
   const controls = root.querySelector('[data-research-controls]');
   const filters = Object.fromEntries([...root.querySelectorAll('[data-filter]')].map(element => [element.dataset.filter, element]));
   const status = root.querySelector('[data-result-status]');
@@ -19,19 +25,28 @@
   const pagination = root.querySelector('[data-pagination]');
   const pageNumber = root.querySelector('[data-page]');
   const actions = Object.fromEntries([...root.querySelectorAll('[data-action]')].map(element => [element.dataset.action, element]));
+  const shareFeedback = root.querySelector('[data-share-feedback]');
+  const shareStatus = root.querySelector('[data-share-status]');
+  const shareLink = root.querySelector('[data-share-link]');
   const caps = readStorage(capKey, {});
   const saved = new Set(readStorage(savedKey, []));
   let snapshot;
   let exchangeList = [];
   let tickerMap = new Map();
   let matches = [];
+  let thesisIndex = {};
   let page = 1;
 
   const text = (en, es) => window.CMG.lang() === 'es' ? es : en;
   const locale = () => text('en-US', 'es-ES');
   const number = (value, digits = 1) => new Intl.NumberFormat(locale(), { maximumFractionDigits: digits }).format(value);
   const day = value => new Intl.DateTimeFormat(locale(), { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(value.slice(0, 10) + 'T12:00:00Z'));
-  const money = value => value == null ? '—' : number(value / 1e6);
+  const money = value => {
+    if (value == null) return '—';
+    if (value > 0 && value < 10_000) return `<${number(0.01, 2)}`;
+    if (value < 0 && value > -10_000) return `>${number(-0.01, 2)}`;
+    return number(value / 1e6, Math.abs(value) < 1e6 ? 2 : 1);
+  };
   const ratio = value => value == null ? '—' : `${number(value, 2)}×`;
   const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   const filingLink = row => `https://www.sec.gov/Archives/edgar/data/${row.archiveCik || row.cik}/${row.accn.replaceAll('-', '')}/${row.accn}-index.htm`;
@@ -103,6 +118,47 @@
       row.append(th);
     }
     tableHead.replaceChildren(row);
+  }
+
+  function applyPublicFilters() {
+    const query = new URLSearchParams(location.search);
+    for (const [field, parameter, defaultValue] of publicFilters) {
+      const input = filters[field];
+      const value = query.get(parameter);
+      if (value === null) continue;
+      if (input.options && ![...input.options].some(option => option.value === value)) continue;
+      input.value = value;
+      if (!input.validity.valid) input.value = defaultValue;
+    }
+    openMarketCapInput();
+  }
+
+  function openMarketCapInput() {
+    if (balances && ['netnet', 'graham'].includes(filters.preset.value) && !snapshot.rows.some(row => cap(row) > 0)) {
+      root.querySelector('.research-import').open = true;
+    }
+  }
+
+  async function copyPublicFilters() {
+    const url = new URL(location.pathname, location.origin);
+    url.searchParams.set('lang', window.CMG.lang());
+    for (const [field, parameter, defaultValue] of publicFilters) {
+      const input = filters[field];
+      const value = input.value.trim();
+      if (input.validity.valid && value !== defaultValue) url.searchParams.set(parameter, value);
+    }
+    shareFeedback.hidden = false;
+    shareLink.hidden = true;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      shareStatus.textContent = text('Filter link copied. Saved companies and market caps stay in this browser.', 'Enlace copiado. Las empresas guardadas y las capitalizaciones se quedan en este navegador.');
+    } catch {
+      shareStatus.textContent = text('Copy the selected link to share these filters.', 'Copia el enlace seleccionado para compartir estos filtros.');
+      shareLink.hidden = false;
+      shareLink.value = url.href;
+      shareLink.focus();
+      shareLink.select();
+    }
   }
 
   function balanceMatches(row) {
@@ -198,6 +254,16 @@
       const details = document.createElement('small');
       details.textContent = [entry.name, entry.exchange].filter(Boolean).join(' · ');
       company.append(details);
+      const related = entry.tickers.flatMap(ticker => thesisIndex[window.CMG.normalizeTicker(ticker)] || []);
+      const thesis = related.find(item => item.lang === window.CMG.lang()) || related[0];
+      if (thesis) {
+        const research = document.createElement('a');
+        research.className = 'research-thesis';
+        research.href = thesis.url;
+        research.textContent = text('Read the thesis →', 'Leer la tesis →');
+        research.setAttribute('aria-label', text(`Read the thesis on ${entry.name}`, `Leer la tesis de ${entry.name}`));
+        company.append(research);
+      }
     }
 
     if (balances) {
@@ -278,12 +344,14 @@
 
   function show(payload) {
     if (snapshot && payload.updatedAt <= snapshot.updatedAt) return;
+    const initial = !snapshot;
     snapshot = payload;
     if (balances) {
       exchangeList = [...new Set(snapshot.rows.map(row => row.exchange))].sort();
       tickerMap = new Map(snapshot.rows.flatMap(row => row.tickers.map(ticker => [ticker.toUpperCase(), row.cik])));
     }
     localizeControls();
+    if (initial) applyPublicFilters();
     controls.hidden = false;
     render();
   }
@@ -297,16 +365,9 @@
   }
 
   const reset = () => {
-    filters.search.value = '';
+    for (const [field, , defaultValue] of publicFilters) filters[field].value = defaultValue;
     filters.saved.checked = false;
-    filters.preset.value = balances ? 'positive' : 'initial';
-    if (balances) {
-      filters.exchange.value = '';
-      filters.maxAssets.value = '';
-      filters.sort.value = 'assets';
-    } else {
-      filters.days.value = '30';
-    }
+    shareFeedback.hidden = true;
     page = 1;
     render();
   };
@@ -314,9 +375,8 @@
   for (const input of Object.values(filters)) {
     input.addEventListener(input.matches('input:not([type="checkbox"])') ? 'input' : 'change', () => {
       page = 1;
-      if (balances && input === filters.preset && ['netnet', 'graham'].includes(input.value) && !snapshot.rows.some(row => cap(row) > 0)) {
-        root.querySelector('.research-import').open = true;
-      }
+      shareFeedback.hidden = true;
+      if (input === filters.preset) openMarketCapInput();
       render();
     });
   }
@@ -333,6 +393,7 @@
   });
 
   actions.export.addEventListener('click', exportRows);
+  actions.share.addEventListener('click', copyPublicFilters);
   actions.reset.addEventListener('click', reset);
   actions.previous.addEventListener('click', () => { page--; render(); });
   actions.next.addEventListener('click', () => { page++; render(); });
@@ -354,11 +415,18 @@
   const unavailable = () => { status.textContent = text('SEC data is temporarily unavailable.', 'Los datos de la SEC no están disponibles en este momento.'); };
   let failed = false;
   document.addEventListener('cmg:lang', () => {
+    shareFeedback.hidden = true;
     if (snapshot) { localizeControls(); render(); }
     else if (failed) unavailable();
   });
 
   Promise.allSettled([load(root.dataset.local), load(remote)]).then(() => {
     if (!snapshot) { failed = true; unavailable(); }
+  });
+  window.CMG.getThesesIndex().then(index => {
+    const usMarkets = /^(nasdaq|nyse( american| arca)?|otc)$/i;
+    const theses = index.theses.filter(thesis => usMarkets.test(thesis.market));
+    thesisIndex = window.CMG.buildThesisMap({ theses }).exact;
+    render();
   });
 })();

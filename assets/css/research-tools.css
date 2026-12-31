@@ -18,6 +18,9 @@
 .research-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 15px; }
 .research-actions .btn, .research-pagination .btn { cursor: pointer; min-height: 38px; }
 .research-actions .btn:disabled, .research-pagination .btn:disabled { opacity: .48; cursor: default; }
+.research-share { margin-top: 9px; color: var(--ink-2); font-size: .82rem; }
+.research-share p { margin: 0; }
+.research-share input { display: block; width: min(100%, 34rem); margin-top: 5px; padding: 8px; border: 1px solid var(--hair-2); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); font: inherit; }
 .research-check { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; font-size: .85rem; }
 .research-check input { accent-color: var(--accent); width: 16px; height: 16px; }
 .research-import { border-top: 1px solid var(--hair); margin-top: 16px; padding-top: 12px; font-size: .85rem; }
@@ -36,6 +39,7 @@
 .research-table .research-numeric { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .research-table .research-company { min-width: 175px; }
 .research-table .research-company small { display: block; margin-top: 3px; color: var(--ink-2); }
+.research-table .research-thesis { display: inline-block; margin-top: 4px; color: var(--accent); font-size: .75rem; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
 .research-table .research-source { white-space: nowrap; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
 .research-table .research-positive { color: var(--pos); font-weight: 600; }
 .research-star { background: none; border: 0; color: var(--ink-2); cursor: pointer; font-size: 19px; padding: 3px; width: 30px; min-height: 34px; }

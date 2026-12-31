@@ -25,8 +25,13 @@ page_js: /assets/js/research-tools.js
     </div>
     <div class="research-actions">
       <label class="research-check"><input type="checkbox" data-filter="saved"><span class="lang-en">Saved issuers only</span><span class="lang-es">Solo emisores guardados</span></label>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="share"><span class="lang-en">Copy filter link</span><span class="lang-es">Copiar enlace de filtros</span></button>
       <button class="btn btn-ghost btn-sm" type="button" data-action="export"><span class="lang-en">Export results</span><span class="lang-es">Exportar resultados</span></button>
       <button class="btn btn-ghost btn-sm" type="button" data-action="reset"><span class="lang-en">Clear filters</span><span class="lang-es">Limpiar filtros</span></button>
+    </div>
+    <div class="research-share" data-share-feedback hidden>
+      <p data-share-status role="status"></p>
+      <input type="url" data-share-link aria-label="Filter link" data-i18n-aria-label="tools.filter_link" readonly hidden>
     </div>
   </div>
 
@@ -53,4 +58,5 @@ page_js: /assets/js/research-tools.js
     <a href="https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data">SEC EDGAR index</a>
   </details>
   <noscript><p class="lang-en">Enable JavaScript to filter the filings.</p><p class="lang-es">Activa JavaScript para filtrar los documentos.</p></noscript>
+  {% include newsletter.html %}
 </section>

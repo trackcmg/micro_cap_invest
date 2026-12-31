@@ -1,0 +1,12 @@
+{% if site.newsletter_url != blank %}
+  <section class="newsletter-callout" aria-labelledby="newsletter-title">
+    <div>
+      <h2 id="newsletter-title"><span class="lang-en">Get the next thesis by email</span><span class="lang-es">Recibe la próxima tesis por correo</span></h2>
+      <p class="lang-en">I send new investment theses and company updates through Substack.</p>
+      <p class="lang-es">Envío mis nuevas tesis de inversión y actualizaciones de empresas por Substack.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ site.newsletter_url | escape }}" target="_blank" rel="noopener">
+      <span class="lang-en">Subscribe on Substack</span><span class="lang-es">Suscribirme en Substack</span><span aria-hidden="true">↗</span>
+    </a>
+  </section>
+{% endif %}
