@@ -22,6 +22,13 @@
 #  ⚠ IMPORTANTE: usa la MISMA divisa y unidad que la cotización real en
 #    `price` (£1.02, no 102p), o el porcentaje saldrá mal.
 # ════════════════════════════════════════════════════════════
+- name: "Kaspi.kz"
+  ticker: "KSPI"
+  date: 2026-12-31
+  price: "$87.86"
+  sell_price: ""
+  current_price: ""
+
 - name: "Exor N.V."
   ticker: "EXO.AS"
   date: 2026-12-31

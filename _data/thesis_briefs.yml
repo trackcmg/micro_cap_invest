@@ -25,6 +25,15 @@
     opportunity: "Buy one euro of estimated net assets for 44 cents. The Ferrari stake alone is worth nearly the entire market cap."
     assumption: "Exor preserves asset value and uses sale proceeds for buybacks or investments that raise NAV per share."
     monitor: "Cash received, shares outstanding, buyback prices and new investments."
+"KSPI":
+  es:
+    opportunity: "Comprar la superapp de Kazajistán a unas 7 veces beneficio atribuible, con el dividendo de vuelta y potencial en Turquía."
+    assumption: "El negocio kazajo puede hacer crecer el beneficio en dólares y repartir caja tras financiar el crédito y cumplir los requisitos de capital."
+    monitor: "Coste de depósitos, mora, comisión de pagos, capital comprometido en Turquía y dividendo por ADS."
+  en:
+    opportunity: "Buy Kazakhstan's super app at about seven times attributable earnings, with a reinstated dividend and potential in Türkiye."
+    assumption: "The Kazakh business can grow dollar earnings and pay out cash after funding loans and meeting capital requirements."
+    monitor: "Deposit costs, non-performing loans, payment take rate, capital committed to Türkiye and dividends per ADS."
 "NTBR.L":
   es:
     opportunity: "Servicios especializados de construcción y mantenimiento con disciplina de asignación de capital."
