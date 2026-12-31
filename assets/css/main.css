@@ -301,8 +301,9 @@ html[data-lang="es"] .lang-option[data-set-lang="es"] .lang-check { opacity: 1; 
 
 .btn-ghost { border-color: var(--hair-2); color: var(--ink); background: transparent; }
 .btn-ghost:hover { border-color: var(--ink-3); }
-.btn-newsletter { background: var(--accent-soft); border-color: var(--hair-2); color: var(--accent); }
-.btn-newsletter:hover { border-color: var(--accent); }
+.btn-x { background: #000; border-color: #000; color: #fff; }
+.btn-x:hover { background: #222; border-color: #222; }
+[data-theme="dark"] .btn-x { border-color: var(--ink-3); }
 
 .newsletter-callout {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;

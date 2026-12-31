@@ -24,8 +24,8 @@ page_js: /assets/js/home.js
     <div class="hero-cta">
       <a class="btn btn-primary" href="{{ '/theses/' | relative_url }}" data-i18n="home.cta">Read the theses</a>
       <a class="btn btn-ghost" href="{{ '/tools/' | relative_url }}" data-i18n="nav.tools">Tools</a>
-      {% if site.newsletter_url != blank %}<a class="btn btn-newsletter" href="{{ site.newsletter_url | escape }}" target="_blank" rel="noopener"><span class="lang-en">Get research by email</span><span class="lang-es">Recibir análisis por correo</span><span aria-hidden="true">↗</span></a>{% endif %}
-      {% if site.twitter_url and site.twitter_url != "" %}<a class="btn btn-ghost" href="{{ site.twitter_url }}" target="_blank" rel="noopener">X</a>{% endif %}
+      {% if site.newsletter_url != blank %}<a class="btn btn-substack" href="{{ site.newsletter_url | escape }}" target="_blank" rel="noopener"><span class="lang-en">Subscribe on Substack</span><span class="lang-es">Suscribirme en Substack</span><span aria-hidden="true">↗</span></a>{% endif %}
+      {% if site.twitter_url and site.twitter_url != "" %}<a class="btn btn-x" href="{{ site.twitter_url }}" target="_blank" rel="noopener">X</a>{% endif %}
     </div>
   </div>
 </section>
