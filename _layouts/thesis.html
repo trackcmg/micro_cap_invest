@@ -91,6 +91,12 @@ layout: default
   {% endif %}
 
   <aside class="disclosure-box" aria-label="Position disclosure">
+    {% if page.model_position %}
+    <p>
+      <span class="lang-en"><strong>Position disclosure.</strong> This is an open position in the MicroEquityResearch model portfolio.</span>
+      <span class="lang-es"><strong>Declaración de posición.</strong> Esta es una posición abierta en la cartera modelo de MicroEquityResearch.</span>
+    </p>
+    {% else %}
     <p>
       <span class="lang-en"><strong>Position disclosure.</strong> I own shares in the company
       discussed here — my own money is in this stock. That is the point of the site, and also a
@@ -99,6 +105,7 @@ layout: default
       analizada aquí — mi propio dinero está en esta acción. Ese es el sentido de la web, y también
       un conflicto de interés que debes tener en cuenta: me beneficio si el precio sube.</span>
     </p>
+    {% endif %}
   </aside>
 
   <aside class="disclaimer-box" aria-label="Disclaimer">

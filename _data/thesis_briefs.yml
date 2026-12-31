@@ -16,6 +16,15 @@
     opportunity: "Water-treatment technology with the potential to convert projects into operating contracts."
     assumption: "Projects convert into recurring revenue and technical expertise retains its value to customers."
     monitor: "Pipeline conversion, operating margin, collections and concentration by customer and site."
+"EXO.AS":
+  es:
+    opportunity: "Comprar un euro de activos netos estimados por 44 céntimos. La participación en Ferrari vale casi toda la capitalización."
+    assumption: "Exor conserva el valor de sus activos y destina el dinero de las ventas a recompras o a inversiones que mejoren el NAV por acción."
+    monitor: "Caja recibida, acciones en circulación, precio de las recompras y nuevas inversiones."
+  en:
+    opportunity: "Buy one euro of estimated net assets for 44 cents. The Ferrari stake alone is worth nearly the entire market cap."
+    assumption: "Exor preserves asset value and uses sale proceeds for buybacks or investments that raise NAV per share."
+    monitor: "Cash received, shares outstanding, buyback prices and new investments."
 "NTBR.L":
   es:
     opportunity: "Servicios especializados de construcción y mantenimiento con disciplina de asignación de capital."
