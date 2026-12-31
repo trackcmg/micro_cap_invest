@@ -1,0 +1,73 @@
+---
+layout: default
+title: Deep value and net-net stock screener
+description: Screen SEC balance sheets for positive net current asset value, high cash and liquidity. Add market caps to calculate price to NCAV and find net-nets.
+permalink: /tools/deep-value/
+page_css: /assets/css/research-tools.css
+page_js: /assets/js/research-tools.js
+---
+
+<section class="container research-tools" data-research="balances" data-local="{{ '/api/research-balances.json' | relative_url }}">
+  <header class="research-intro">
+    <nav class="research-links" aria-label="Research tools">
+      <a href="{{ '/tools/' | relative_url }}"><span class="lang-en">← Tools</span><span class="lang-es">← Herramientas</span></a>
+      <a href="{{ '/tools/edgar-radar/' | relative_url }}"><span class="lang-en">EDGAR radar →</span><span class="lang-es">Radar EDGAR →</span></a>
+    </nav>
+    <h1><span class="lang-en">Deep value screener</span><span class="lang-es">Screener deep value</span></h1>
+    <p class="lead">
+      <span class="lang-en">Find companies with positive NCAV, more cash than liabilities, or strong current ratios. Add USD market caps to screen for actual net-nets.</span>
+      <span class="lang-es">Encuentra empresas con NCAV positivo, más caja que pasivos o un buen ratio de liquidez. Añade capitalizaciones en USD para filtrar los <i>net-nets</i>.</span>
+    </p>
+  </header>
+
+  <div class="research-panel" data-research-controls hidden>
+    <div class="research-filters">
+      <label class="research-search"><span class="lang-en">Company or ticker</span><span class="lang-es">Empresa o ticker</span><input type="search" data-filter="search" autocomplete="off"></label>
+      <label><span class="lang-en">Screen</span><span class="lang-es">Filtro</span><select data-filter="preset"></select></label>
+      <label><span class="lang-en">Exchange</span><span class="lang-es">Mercado</span><select data-filter="exchange"></select></label>
+      <label><span class="lang-en">Max. assets (USD M)</span><span class="lang-es">Máx. activos (M USD)</span><input type="number" min="0" step="any" data-filter="maxAssets" inputmode="decimal"></label>
+      <label><span class="lang-en">Sort by</span><span class="lang-es">Orden</span><select data-filter="sort"></select></label>
+    </div>
+    <div class="research-actions">
+      <label class="research-check"><input type="checkbox" data-filter="saved"><span class="lang-en">Saved only</span><span class="lang-es">Solo guardadas</span></label>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="export"><span class="lang-en">Export results</span><span class="lang-es">Exportar resultados</span></button>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="reset"><span class="lang-en">Clear filters</span><span class="lang-es">Limpiar filtros</span></button>
+    </div>
+    <details class="research-import">
+      <summary><span class="lang-en">Add market caps</span><span class="lang-es">Añadir capitalizaciones</span></summary>
+      <p class="lang-en">Paste one ticker and its full company market cap in USD per line, separated by a comma. You can also download a template for the filtered results. Values are saved in this browser.</p>
+      <p class="lang-es">Pega un ticker y la capitalización total de su empresa en USD por línea, separados por una coma. También puedes descargar una plantilla con los resultados filtrados. Los valores se guardan en este navegador.</p>
+      <textarea data-caps rows="5" placeholder="ticker,market_cap_usd" aria-label="ticker, market cap in USD"></textarea>
+      <div class="research-actions">
+        <button class="btn btn-primary btn-sm" type="button" data-action="caps"><span class="lang-en">Apply market caps</span><span class="lang-es">Aplicar capitalizaciones</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-action="template"><span class="lang-en">Download template</span><span class="lang-es">Descargar plantilla</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-action="clear-caps"><span class="lang-en">Remove market caps</span><span class="lang-es">Borrar capitalizaciones</span></button>
+      </div>
+      <p role="status" data-import-status></p>
+    </details>
+  </div>
+
+  <div class="research-results" data-results>
+    <p data-result-status role="status"><span class="lang-en">Loading SEC balance sheets…</span><span class="lang-es">Cargando balances de la SEC…</span></p>
+    <div class="research-table-wrap" data-table-wrap tabindex="0" role="region" aria-label="Screener results" hidden><table class="research-table"><thead></thead><tbody></tbody></table></div>
+    <div class="research-pagination" data-pagination hidden>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="previous"><span class="lang-en">Previous</span><span class="lang-es">Anterior</span></button>
+      <span data-page></span>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="next"><span class="lang-en">Next</span><span class="lang-es">Siguiente</span></button>
+    </div>
+  </div>
+
+  <details class="research-method">
+    <summary><span class="lang-en">How the screener works</span><span class="lang-es">Cómo funciona el screener</span></summary>
+    <div class="lang-en">
+      <p>NCAV = current assets − total liabilities. A net-net has positive NCAV and a market cap below it. The Graham filter caps that ratio at two thirds. Check preferred equity, noncontrolling interests and changes since the balance-sheet date before relying on an apparent discount.</p>
+      <p>Coverage is limited to companies in the SEC ticker directory with matching USD facts in the US GAAP XBRL frames. The screener uses figures from a single filing and balance-sheet date. Cash is reported cash and cash equivalents. Missing figures are blank. The assets ceiling refers to book assets. Market caps come from the values you enter.</p>
+    </div>
+    <div class="lang-es">
+      <p>NCAV = activo corriente − pasivo total. Un <i>net-net</i> tiene NCAV positivo y una capitalización inferior a ese valor. El filtro de Graham limita la relación a dos tercios. Revisa las acciones preferentes, los intereses minoritarios y los cambios posteriores a la fecha del balance antes de dar por bueno el descuento.</p>
+      <p>El universo se limita a emisores del directorio de tickers de la SEC con datos en USD compatibles en los marcos XBRL US GAAP. Cada fila usa cifras de un mismo documento y fecha de balance. La caja es el efectivo y sus equivalentes declarados. Los campos sin datos quedan en blanco. El límite de activos usa el valor contable. Tú aportas las capitalizaciones.</p>
+    </div>
+    <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR API</a>
+  </details>
+  <noscript><p class="lang-en">Enable JavaScript to filter the balance sheets.</p><p class="lang-es">Activa JavaScript para filtrar los balances.</p></noscript>
+</section>

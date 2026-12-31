@@ -10,6 +10,7 @@ fichero Markdown. Sin build local, sin npm, sin frameworks.
 | Tesis | `/theses/` | Archivo con filtros (mercado, sector, estado) |
 | Tesis individual | `/thesis/<ticker>/` (EN) · `/tesis/<ticker>/` (ES) | Página propia por tesis |
 | Track record | `/track-record/` | Fecha de apertura y precio de entrada, enlazado a cada tesis |
+| Herramientas | `/tools/` | Screener de balances y radar de documentos de EDGAR |
 | Metodología | `/methodology/` | Tu framework (placeholders para rellenar) |
 | Sobre mí | `/about/` | Bio y contacto |
 
@@ -189,6 +190,19 @@ Inglés primario. El toggle EN/ES del header persiste en `localStorage` y tambi�
 acepta URL (`?lang=es`, útil para compartir). Textos de interfaz en
 `assets/js/site.js` (diccionario `I18N`); bloques largos en las páginas con
 `<span class="lang-en">` / `<span class="lang-es">`.
+
+### Datos de las herramientas
+
+El screener usa marcos XBRL en USD y el directorio de tickers de la SEC. El radar usa
+los índices de EDGAR y coteja los 13D con el emisor del encabezado original. El workflow
+**Refresh research data** actualiza ambas fuentes diariamente y publica los JSON en la
+rama pública `research-data`. La interfaz usa esos datos si son más recientes que las
+copias incluidas en `api/`. Puedes configurar el contacto declarado a EDGAR con la
+variable `SEC_USER_AGENT` del repositorio.
+
+Para regenerar las copias incluidas en Jekyll, ejecuta `node scripts/update-research.mjs api`
+con Node.js 24 y acceso a la SEC. Las capitalizaciones que añade un visitante y sus
+empresas guardadas se conservan en su navegador.
 
 ### Disclaimer
 

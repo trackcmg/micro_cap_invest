@@ -53,6 +53,7 @@
   {%- endcomment -%}
   {% assign v = site.time | date: '%Y%m%d%H%M%S' %}
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ v }}">
+  {% if page.page_css %}<link rel="stylesheet" href="{{ page.page_css | relative_url }}?v={{ v }}">{% endif %}
   {% if page.charts %}<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>{% endif %}
   <script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ v }}"></script>
   <script defer src="{{ '/assets/js/data.js' | relative_url }}?v={{ v }}"></script>

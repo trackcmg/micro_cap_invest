@@ -1,0 +1,49 @@
+name: Refresh research data
+
+on:
+  schedule:
+    - cron: '37 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-data
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch and publish EDGAR snapshots
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        shell: bash
+        run: |
+          data_dir="$RUNNER_TEMP/research-data"
+          if git ls-remote --heads --exit-code origin research-data; then
+            git fetch --no-tags origin refs/heads/research-data
+            git worktree add --detach "$data_dir" FETCH_HEAD
+          else
+            lookup_status=$?
+            if [ "$lookup_status" -ne 2 ]; then exit "$lookup_status"; fi
+            git worktree add --detach "$data_dir" HEAD
+            git -C "$data_dir" switch --orphan research-data
+            cp api/research-{balances,radar}.json "$data_dir/"
+          fi
+
+          refresh_status=0
+          node scripts/update-research.mjs "$data_dir" || refresh_status=$?
+          git -C "$data_dir" add research-balances.json research-radar.json
+          if ! git -C "$data_dir" diff --cached --quiet; then
+            git -C "$data_dir" -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Refresh SEC research data'
+            git -C "$data_dir" push origin HEAD:refs/heads/research-data
+          fi
+          exit "$refresh_status"

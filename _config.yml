@@ -69,3 +69,4 @@ exclude:
   - CNAME.example
   - vendor
   - .claude
+  - scripts
