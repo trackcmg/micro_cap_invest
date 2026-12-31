@@ -9,6 +9,7 @@ sector: "Fintech & e-commerce"
 market_cap: "$16.7bn"
 description: "Una superapp con unos $2.360 millones de beneficio anual al cambio de hoy, un dividendo que ha vuelto y una apuesta turca que todavía tiene que ganarse su valor."
 image: /assets/theses/KSPI/earnings-es.png
+substack: "https://microequityresearch.substack.com/p/kaspikz-167-billion-for-the-app-kazakhstan"
 ---
 
 *31 de diciembre de 2026 · Nasdaq (KSPI) · Apertura en la cartera modelo a $87,86 por ADS, con el cierre del 30 de diciembre como referencia. Todas las cifras monetarias están en dólares estadounidenses.*

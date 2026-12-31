@@ -9,6 +9,7 @@ sector: "Fintech & e-commerce"
 market_cap: "$16.7bn"
 description: "A super app with about $2.36 billion in annual earnings at today's exchange rate, a reinstated dividend and a Turkish bet that still has to earn its keep."
 image: /assets/theses/KSPI/earnings-en.png
+substack: "https://microequityresearch.substack.com/p/kaspikz-167-billion-for-the-app-kazakhstan"
 ---
 
 *31 December 2026 · Nasdaq (KSPI) · Model portfolio entry at $87.86 per ADS, using the 30 December close. All monetary figures are in US dollars.*
