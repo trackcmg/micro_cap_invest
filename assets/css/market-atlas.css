@@ -27,8 +27,7 @@
 }
 .market-atlas [hidden] { display: none; }
 .atlas-intro { margin-bottom: clamp(22px, 4vw, 36px); }
-.atlas-back { color: var(--accent); font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; }
-.atlas-intro h1 { margin: 14px 0 8px; font-size: clamp(2.6rem, 6vw, 4.65rem); line-height: 1; letter-spacing: -.047em; }
+.atlas-intro h1 { margin: 0 0 8px; font-size: clamp(2.6rem, 6vw, 4.65rem); line-height: 1; letter-spacing: -.047em; }
 .atlas-intro .lead { max-width: 720px; margin: 0; }
 .atlas-dashboard { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(282px, 1fr); align-items: start; gap: 18px; }
 .atlas-map, .atlas-profile, .atlas-comparison, .atlas-ranking { min-width: 0; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--surface); }

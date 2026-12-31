@@ -11,6 +11,9 @@
     en: {
       'a11y.skip': 'Skip to content',
       'nav.language': 'Language',
+      'nav.primary': 'Main navigation',
+      'nav.research_tools': 'Research tools',
+      'nav.menu': 'Menu',
       'nav.theses': 'Theses',
       'nav.track': 'Track record',
       'nav.tools': 'Tools',
@@ -57,6 +60,9 @@
     es: {
       'a11y.skip': 'Saltar al contenido',
       'nav.language': 'Idioma',
+      'nav.primary': 'Navegación principal',
+      'nav.research_tools': 'Herramientas de inversión',
+      'nav.menu': 'Menú',
       'nav.theses': 'Tesis',
       'nav.track': 'Track record',
       'nav.tools': 'Herramientas',
@@ -265,9 +271,32 @@
     var navBtn = document.querySelector('[data-nav-toggle]');
     var nav = document.getElementById('site-nav');
     if (navBtn && nav) {
+      function closeNav() {
+        nav.classList.remove('open');
+        navBtn.setAttribute('aria-expanded', 'false');
+      }
+
       navBtn.addEventListener('click', function () {
-        var open = nav.classList.toggle('open');
-        navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (nav.classList.contains('open')) {
+          closeNav();
+          return;
+        }
+        if (closeLangMenu) { closeLangMenu(); }
+        nav.classList.add('open');
+        navBtn.setAttribute('aria-expanded', 'true');
+        nav.querySelector('a').focus();
+      });
+      nav.addEventListener('focusout', function (e) {
+        if (!nav.contains(e.relatedTarget) && e.relatedTarget !== navBtn) { closeNav(); }
+      });
+      document.addEventListener('click', function (e) {
+        if (!nav.contains(e.target) && !navBtn.contains(e.target)) { closeNav(); }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
+          closeNav();
+          navBtn.focus();
+        }
       });
     }
 

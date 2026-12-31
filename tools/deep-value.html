@@ -8,11 +8,8 @@ page_js: /assets/js/research-tools.js
 ---
 
 <section class="container research-tools" data-research="balances" data-local="{{ '/api/research-balances.json' | relative_url }}">
-  <header class="research-intro">
-    <nav class="research-links" aria-label="Research tools">
-      <a href="{{ '/tools/' | relative_url }}"><span class="lang-en">← Tools</span><span class="lang-es">← Herramientas</span></a>
-      <a href="{{ '/tools/edgar-radar/' | relative_url }}"><span class="lang-en">EDGAR radar →</span><span class="lang-es">Radar EDGAR →</span></a>
-    </nav>
+  {% include tool-nav.html %}
+  <header class="research-tools-intro">
     <h1><span class="lang-en">Deep value screener</span><span class="lang-es">Screener deep value</span></h1>
     <p class="lead">
       <span class="lang-en">Find companies with positive NCAV, more cash than liabilities, or strong current ratios. Add USD market caps to screen for actual net-nets.</span>

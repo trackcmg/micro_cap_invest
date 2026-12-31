@@ -11,8 +11,8 @@ page_js: /assets/js/market-atlas.js
   data-market-data="{{ '/api/atlas-market-data.json' | relative_url }}"
   data-geometry="{{ '/api/atlas-geometry.json' | relative_url }}"
   data-directory="{{ '/api/atlas-directory.json' | relative_url }}">
+  {% include tool-nav.html %}
   <header class="atlas-intro">
-    <a class="atlas-back" href="{{ '/tools/' | relative_url }}"><span class="lang-en">← Tools</span><span class="lang-es">← Herramientas</span></a>
     <h1><span class="lang-en">Global Market Atlas</span><span class="lang-es">Atlas de mercados</span></h1>
     <p class="lead">
       <span class="lang-en">Compare equity markets and find the local sources for your next investment thesis.</span>
