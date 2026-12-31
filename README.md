@@ -10,7 +10,7 @@ fichero Markdown. Sin build local, sin npm, sin frameworks.
 | Tesis | `/theses/` | Archivo con filtros (mercado, sector, estado) |
 | Tesis individual | `/thesis/<ticker>/` (EN) · `/tesis/<ticker>/` (ES) | Página propia por tesis |
 | Track record | `/track-record/` | Fecha de apertura y precio de entrada, enlazado a cada tesis |
-| Herramientas | `/tools/` | Screener de balances y radar de documentos de EDGAR |
+| Herramientas | `/tools/` | Atlas global, DCF inverso, screener de balances y radar EDGAR |
 | Metodología | `/methodology/` | Tu framework (placeholders para rellenar) |
 | Sobre mí | `/about/` | Bio y contacto |
 
@@ -203,6 +203,17 @@ variable `SEC_USER_AGENT` del repositorio.
 Para regenerar las copias incluidas en Jekyll, ejecuta `node scripts/update-research.mjs api`
 con Node.js 24 y acceso a la SEC. Las capitalizaciones que añade un visitante y sus
 empresas guardadas se conservan en su navegador.
+
+El atlas usa datos anuales del Banco Mundial y de World Federation of Exchanges, con
+cartografía de Natural Earth en proyección Equal Earth. El mismo workflow comprueba el
+primer día de cada mes y en las ejecuciones manuales si hay una edición nueva de los
+indicadores. Los enlaces oficiales se editan en `_data/atlas_markets.yml`. Para añadir
+una tesis al atlas en una bolsa con sede ambigua, usa `listing_country` con un código
+ISO de tres letras en el frontmatter, por ejemplo `FRA` para Euronext París.
+
+El DCF inverso calcula en el navegador la tasa anual de crecimiento del FCFF que
+iguala el modelo al valor de empresa. Sus enlaces de escenario contienen los seis
+supuestos de la calculadora y se generan cuando el visitante elige copiarlos.
 
 ### Disclaimer
 

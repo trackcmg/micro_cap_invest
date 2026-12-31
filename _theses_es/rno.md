@@ -5,6 +5,7 @@ aliases: ["RNO.PA"]
 date: 2026-07-18
 status: open
 market: "Euronext"
+listing_country: "FRA"
 sector: "Automotive"
 market_cap: "€7.5bn"
 description: "Una tesis de suma de partes: activos financieros, negocio industrial y los descuentos necesarios para valorar Renault sin contar dos veces el mismo capital."

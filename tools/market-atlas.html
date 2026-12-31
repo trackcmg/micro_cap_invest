@@ -1,0 +1,108 @@
+---
+layout: default
+title: Global Market Atlas
+description: Explore a world map of equity markets, compare stock market capitalization to GDP, and find official filings and exchange notices by market.
+permalink: /tools/market-atlas/
+page_css: /assets/css/market-atlas.css
+page_js: /assets/js/market-atlas.js
+---
+
+<section class="container market-atlas" data-atlas
+  data-market-data="{{ '/api/atlas-market-data.json' | relative_url }}"
+  data-geometry="{{ '/api/atlas-geometry.json' | relative_url }}"
+  data-directory="{{ '/api/atlas-directory.json' | relative_url }}">
+  <header class="atlas-intro">
+    <a class="atlas-back" href="{{ '/tools/' | relative_url }}"><span class="lang-en">← Tools</span><span class="lang-es">← Herramientas</span></a>
+    <h1><span class="lang-en">Global Market Atlas</span><span class="lang-es">Atlas de mercados</span></h1>
+    <p class="lead">
+      <span class="lang-en">Compare equity markets and find the local sources for your next investment thesis.</span>
+      <span class="lang-es">Compara bolsas de todo el mundo y encuentra las fuentes locales para tu próxima tesis.</span>
+    </p>
+  </header>
+
+  <p data-atlas-status role="status"><span class="lang-en">Loading the atlas…</span><span class="lang-es">Cargando el atlas…</span></p>
+  <div data-atlas-content hidden>
+    <div class="atlas-dashboard">
+      <section class="atlas-map" aria-label="World equity markets" data-map-section>
+        <div class="atlas-controls">
+          <div class="atlas-layers" role="group" aria-label="Map layer" data-layer-group>
+            <button type="button" data-layer="ratio" aria-pressed="true"><span class="lang-en">Market cap / GDP</span><span class="lang-es">Capitalización / PIB</span></button>
+            <button type="button" data-layer="sources" aria-pressed="false"><span class="lang-en">Filing sources</span><span class="lang-es">Fuentes oficiales</span></button>
+          </div>
+          <label class="atlas-control atlas-year"><span class="lang-en">Year</span><span class="lang-es">Año</span><select data-atlas-year></select></label>
+        </div>
+        <div class="atlas-map-frame">
+          <canvas data-world-map aria-hidden="true"></canvas>
+          <output class="atlas-tooltip" data-atlas-tooltip hidden></output>
+        </div>
+        <div class="atlas-map-footer">
+          <div class="atlas-legend" data-atlas-legend></div>
+          <span data-atlas-coverage></span>
+        </div>
+      </section>
+
+      <aside class="atlas-profile" data-atlas-profile>
+        <label class="atlas-control atlas-market"><span class="lang-en">Explore a market</span><span class="lang-es">Explorar un mercado</span><select data-atlas-country></select></label>
+        <div class="atlas-profile-head">
+          <h2 data-country-title></h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-atlas-pin aria-pressed="false"></button>
+        </div>
+        <p data-pin-status class="atlas-a11y" role="status"></p>
+        <dl class="atlas-facts">
+          <div><dt><span class="lang-en">Market cap / GDP</span><span class="lang-es">Capitalización / PIB</span></dt><dd data-country-ratio></dd></div>
+          <div><dt><span class="lang-en">Domestic listings</span><span class="lang-es">Cotizadas nacionales</span></dt><dd data-country-count></dd></div>
+        </dl>
+        <div class="atlas-history" data-atlas-history hidden>
+          <p data-atlas-history-label></p>
+          <canvas data-atlas-spark role="img"></canvas>
+          <div class="atlas-history-years" data-atlas-history-years></div>
+        </div>
+        <p class="atlas-no-data" data-atlas-no-data hidden></p>
+        <div class="atlas-profile-links" data-atlas-resources></div>
+        <div class="atlas-profile-links" data-atlas-theses></div>
+      </aside>
+    </div>
+
+    <section class="atlas-comparison" data-atlas-comparison hidden>
+      <div class="atlas-section-head">
+        <h2><span class="lang-en">Compare markets</span><span class="lang-es">Comparar mercados</span></h2>
+        <span data-compare-year></span>
+      </div>
+      <div class="atlas-compare-list" data-compare-list></div>
+    </section>
+
+    <section class="atlas-ranking">
+      <div class="atlas-section-head">
+        <div><h2><span class="lang-en">Market data</span><span class="lang-es">Datos por mercado</span></h2><p data-ranking-summary></p></div>
+        <button type="button" class="btn btn-ghost btn-sm" data-atlas-export><span class="lang-en">Export CSV</span><span class="lang-es">Exportar CSV</span></button>
+      </div>
+      <div class="atlas-ranking-controls">
+        <label class="atlas-control atlas-search"><span class="lang-en">Find a market</span><span class="lang-es">Buscar mercado</span><input type="search" data-atlas-search autocomplete="off"></label>
+        <label class="atlas-control"><span class="lang-en">Sort by</span><span class="lang-es">Ordenar por</span><select data-atlas-order></select></label>
+      </div>
+      <div class="atlas-rank-table"><table>
+        <thead><tr>
+          <th scope="col"><span class="lang-en">Market</span><span class="lang-es">Mercado</span></th>
+          <th scope="col"><span class="lang-en">Cap. / GDP</span><span class="lang-es">Cap. / PIB</span></th>
+          <th scope="col"><span class="lang-en">Listings</span><span class="lang-es">Cotizadas</span></th>
+        </tr></thead>
+        <tbody data-atlas-ranks></tbody>
+      </table></div>
+      <button type="button" class="btn btn-ghost btn-sm atlas-show" data-atlas-more></button>
+      <p data-ranking-empty role="status" hidden></p>
+    </section>
+
+    <details class="atlas-notes">
+      <summary><span class="lang-en">Data and methodology</span><span class="lang-es">Datos y metodología</span></summary>
+      <div class="lang-en">
+        <p>The ratio compares the year-end market capitalization of listed domestic companies with annual GDP. Listing counts cover domestic companies. Both use the same selected year. Grey means the selected series has no observation for that market. Some exchange groups report jointly across several markets. Dots mark markets too small to show as polygons at this scale.</p>
+        <p>These are measures of market size and breadth. A high ratio can reflect the presence of large issuers, cross-border business activity or the structure of the local exchange. Published theses are grouped by the listing used in each article.</p>
+      </div>
+      <div class="lang-es">
+        <p>El ratio compara la capitalización al cierre del año de las empresas nacionales cotizadas con el PIB anual. El recuento cubre las cotizadas nacionales. Ambas cifras corresponden al año seleccionado. El gris indica que falta la observación para ese mercado. Algunos grupos bursátiles declaran datos agregados para varios mercados. Los puntos representan mercados demasiado pequeños para dibujar su contorno a esta escala.</p>
+        <p>Son medidas de dimensión y amplitud del mercado. Un ratio alto puede reflejar la presencia de grandes emisores, su actividad internacional o la estructura de la bolsa local. Las tesis se agrupan por la bolsa utilizada en cada artículo.</p>
+      </div>
+      <p><span data-atlas-release></span> <a href="https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS">World Bank WDI / World Federation of Exchanges</a> · <a href="https://data.worldbank.org/indicator/CM.MKT.LDOM.NO"><span class="lang-en">Listing counts</span><span class="lang-es">Número de cotizadas</span></a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a></p>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,78 @@
+---
+layout: default
+title: Reverse DCF Calculator
+description: Estimate the free cash flow growth implied by a company's market valuation and test the sensitivity to discount rates and terminal growth.
+permalink: /tools/reverse-dcf/
+page_css: /assets/css/reverse-dcf.css
+page_js: /assets/js/reverse-dcf.js
+---
+
+<section class="container reverse-dcf" data-reverse-dcf>
+  <header class="dcf-intro">
+    <a class="dcf-back" href="{{ '/tools/' | relative_url }}"><span class="lang-en">← Tools</span><span class="lang-es">← Herramientas</span></a>
+    <h1><span class="lang-en">Reverse DCF</span><span class="lang-es">DCF inverso</span></h1>
+    <p class="lead"><span class="lang-en">What cash-flow growth is already in the price?</span><span class="lang-es">¿Qué crecimiento del flujo de caja está descontando la cotización?</span></p>
+  </header>
+
+  <div class="dcf-workspace">
+    <form class="dcf-inputs" data-dcf-inputs>
+      <div class="dcf-panel-head">
+        <h2><span class="lang-en">Assumptions</span><span class="lang-es">Supuestos</span></h2>
+        <button class="btn btn-ghost btn-sm" type="button" data-dcf-example><span class="lang-en">Load example</span><span class="lang-es">Cargar ejemplo</span></button>
+      </div>
+      <p class="dcf-units"><span class="lang-en">Use millions in the same currency throughout.</span><span class="lang-es">Introduce todos los importes en millones de la misma moneda.</span></p>
+      <div class="dcf-form-grid">
+        <label><span class="lang-en">Market capitalization</span><span class="lang-es">Capitalización bursátil</span><input type="number" name="cap" min="0.000001" max="1000000000000" step="any" value="75" required></label>
+        <label><span class="lang-en">Net debt</span><span class="lang-es">Deuda neta</span><input type="number" name="debt" min="-1000000000000" max="1000000000000" step="any" value="10" required><small><span class="lang-en">Use a negative value for net cash.</span><span class="lang-es">Usa un valor negativo si hay caja neta.</span></small></label>
+        <label><span class="lang-en">Normalized annual FCFF</span><span class="lang-es">FCFF anual normalizado</span><input type="number" name="fcf" min="0.000001" max="1000000000000" step="any" value="6" required></label>
+        <label><span class="lang-en">Forecast years</span><span class="lang-es">Años de proyección</span><input type="number" name="years" min="1" max="30" step="1" value="5" required></label>
+        <label><span class="lang-en">Discount rate (WACC, %)</span><span class="lang-es">Tasa de descuento (WACC, %)</span><input type="number" name="discount" min="0.1" max="100" step="any" value="10" required></label>
+        <label><span class="lang-en">Terminal growth (%)</span><span class="lang-es">Crecimiento terminal (%)</span><input type="number" name="terminal" min="-99" max="99" step="any" value="2" required></label>
+      </div>
+      <p class="dcf-error" data-dcf-error role="alert" hidden></p>
+      <div class="dcf-share">
+        <button class="btn btn-ghost btn-sm" type="button" data-dcf-share><span class="lang-en">Copy scenario link</span><span class="lang-es">Copiar enlace al escenario</span></button>
+        <input data-dcf-link type="url" hidden readonly aria-label="Scenario link">
+        <span data-dcf-status role="status"></span>
+      </div>
+    </form>
+
+    <section class="dcf-output" data-dcf-output aria-live="polite">
+      <div class="dcf-panel-head"><h2><span class="lang-en">Growth implied by the price</span><span class="lang-es">Crecimiento implícito en el precio</span></h2></div>
+      <p class="dcf-figure" data-implied-growth>—</p>
+      <p class="dcf-figure-caption" data-implied-caption></p>
+      <div class="dcf-result-detail" data-dcf-detail>
+        <dl class="dcf-facts">
+          <div><dt><span class="lang-en">Enterprise value</span><span class="lang-es">Valor de empresa</span></dt><dd data-dcf-ev></dd></div>
+          <div><dt><span class="lang-en">Final forecast-year FCFF</span><span class="lang-es">FCFF del último año</span></dt><dd data-dcf-final></dd></div>
+          <div><dt><span class="lang-en">EV from terminal value</span><span class="lang-es">VE que aporta el valor terminal</span></dt><dd data-dcf-terminal-share></dd></div>
+        </dl>
+        <canvas data-dcf-curve role="img"></canvas>
+        <div class="dcf-plot-legend">
+          <span><i></i><span class="lang-en">Implied FCFF</span><span class="lang-es">FCFF implícito</span></span>
+          <span><i></i><span class="lang-en">Flat FCFF</span><span class="lang-es">FCFF constante</span></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="dcf-sensitivity" data-dcf-sensitivity>
+    <h2><span class="lang-en">Sensitivity of implied growth</span><span class="lang-es">Sensibilidad del crecimiento implícito</span></h2>
+    <p><span class="lang-en">Rows change the discount rate. Columns change terminal growth. The outlined cell uses your assumptions.</span><span class="lang-es">Las filas cambian la tasa de descuento y las columnas el crecimiento terminal. La celda marcada usa tus supuestos.</span></p>
+    <div class="dcf-matrix"><table><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <details class="dcf-method">
+    <summary><span class="lang-en">Model and limitations</span><span class="lang-es">Modelo y límites</span></summary>
+    <div class="lang-en">
+      <p>The model solves for one annual growth rate that makes the present value of forecast FCFF and terminal value equal to market capitalization plus net debt. FCFF is cash flow available to both debt and equity investors. Terminal value uses a perpetuity with constant growth, discounted at WACC.</p>
+      <p>Use a representative year of operating cash flow after reinvestment. Adjust the starting valuation for material non-operating assets, preferred stock, minorities or other claims if they affect the comparison. A single growth rate is an assumption to test against the business, its reinvestment needs and its competitive position.</p>
+    </div>
+    <div class="lang-es">
+      <p>El modelo busca la tasa anual que iguala el valor presente del FCFF proyectado y del valor terminal a la capitalización más la deuda neta. El FCFF es el flujo libre disponible para accionistas y acreedores. El valor terminal usa una perpetuidad con crecimiento constante, descontada al WACC.</p>
+      <p>Usa un flujo operativo representativo después de la reinversión. Ajusta la valoración inicial por activos no operativos, preferentes, minoritarios u otros derechos si son relevantes. Contrasta el crecimiento implícito con el negocio, sus necesidades de reinversión y su posición competitiva.</p>
+    </div>
+    <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/val.html">Aswath Damodaran · NYU Stern</a>
+  </details>
+  <noscript><p class="lang-en">Enable JavaScript to calculate the implied growth rate.</p><p class="lang-es">Activa JavaScript para calcular el crecimiento implícito.</p></noscript>
+</section>

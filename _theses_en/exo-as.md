@@ -6,6 +6,7 @@ date: 2026-12-31
 status: open
 model_position: true
 market: "Euronext"
+listing_country: "NLD"
 sector: "Investment Holding"
 market_cap: "€14.9bn"
 description: "Ferrari is worth almost as much as Exor's entire market cap. The case comes down to what is left after debt and where John Elkann puts the next euro."

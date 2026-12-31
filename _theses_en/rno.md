@@ -5,6 +5,7 @@ aliases: ["RNO.PA"]
 date: 2026-07-18
 status: open
 market: "Euronext"
+listing_country: "FRA"
 sector: "Automotive"
 market_cap: "€7.5bn"
 description: "A sum-of-the-parts case: financial assets, the industrial business and the discounts needed to value Renault without counting capital twice."

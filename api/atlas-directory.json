@@ -1,0 +1,25 @@
+---
+layout: null
+---
+{
+  "sources": {{ site.data.atlas_markets | jsonify }},
+  "theses": [
+    {% assign all = site.theses_en | concat: site.theses_es %}
+    {% assign separator = '' %}
+    {% for thesis in all %}
+      {% assign country = thesis.listing_country %}
+      {% unless country %}
+        {% assign market = thesis.market | downcase %}
+        {% case market %}
+          {% when 'aim', 'lse' %}{% assign country = 'GBR' %}
+          {% when 'tsx', 'tsxv', 'cse' %}{% assign country = 'CAN' %}
+          {% when 'nyse', 'nasdaq', 'otc' %}{% assign country = 'USA' %}
+        {% endcase %}
+      {% endunless %}
+      {% if country and thesis.ticker %}
+        {{ separator }}{"country":{{ country | jsonify }},"ticker":{{ thesis.ticker | jsonify }},"title":{{ thesis.title | jsonify }},"lang":{{ thesis.lang | jsonify }},"url":{{ thesis.url | relative_url | jsonify }}}
+        {% assign separator = ',' %}
+      {% endif %}
+    {% endfor %}
+  ]
+}

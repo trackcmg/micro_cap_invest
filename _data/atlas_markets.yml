@@ -1,0 +1,47 @@
+USA:
+  - [SEC EDGAR, Public filings and full-text search, Documentos y búsqueda por texto, 'https://www.sec.gov/edgar/search/']
+  - [SEC Schedule 13D / Form 10, Ownership and registration filings, Participaciones y registros, '/tools/edgar-radar/']
+  - [Deep value screener, USD balance sheets, Balances en USD, '/tools/deep-value/']
+GBR:
+  - [London Stock Exchange, RNS announcements and AIM news, Comunicados RNS y noticias de AIM, 'https://www.londonstockexchange.com/en/news']
+  - [FCA National Storage Mechanism, Regulatory disclosure archive, Archivo de documentos regulatorios, 'https://www.fca.org.uk/markets/primary-markets/regulatory-disclosures/national-storage-mechanism']
+CAN:
+  - [SEDAR+, Public access to reports and filings, Acceso público a informes y documentos, 'https://systems.securities-administrators.ca/onlinehelp/general-help/getting-started/general-public-access/']
+  - [SEDI, How to find insider reports, Cómo consultar operaciones de insiders, 'https://www.securities-administrators.ca/national-systems/sedi/']
+ESP:
+  - [BME Exchange, Listed-company directory, Directorio de empresas cotizadas, 'https://www.bolsasymercados.es/es/bme-exchange/mercados-y-cotizaciones/acciones/empresas-cotizadas.html']
+  - [BME Growth, Companies on the growth market, Empresas del mercado de crecimiento, 'https://www.bolsasymercados.es/es/bme-growth/cotizaciones-e-indices/precios.html']
+FRA:
+  - [AMF, Guide to company filings and holdings notices, Guía de documentos y participaciones significativas, 'https://www.amf-france.org/fr/ou-trouver-les-informations-sur-les-societes-cotees']
+  - [Euronext, Listed companies and market data, Empresas cotizadas y datos de mercado, 'https://live.euronext.com/en/products/equities/list']
+NLD:
+  - [AFM, Register of major holdings, Registro de participaciones significativas, 'https://www.afm.nl/en/sector/registers/meldingenregisters/substantiele-deelnemingen']
+  - [Euronext, Listed companies and market data, Empresas cotizadas y datos de mercado, 'https://live.euronext.com/en/products/equities/list']
+DEU:
+  - [Unternehmensregister, Company registers and financial reports, Registros mercantiles e informes financieros, 'https://www.unternehmensregister.de/ureg/']
+SWE:
+  - [Finansinspektionen, PDMR transactions register, Registro de operaciones de directivos, 'https://www.fi.se/en/our-registers/fis-marknadsregister/pdmr-transactions-register/']
+  - [Nasdaq Nordic, Company news including First North, Comunicados de empresas incluido First North, 'https://www.nasdaq.com/european-market-activity/news/company-news']
+DNK:
+  - [Nasdaq Copenhagen, Nordic company news, Comunicados de las cotizadas nórdicas, 'https://www.nasdaq.com/european-market-activity/news/company-news']
+FIN:
+  - [Nasdaq Helsinki, Nordic company news, Comunicados de las cotizadas nórdicas, 'https://www.nasdaq.com/european-market-activity/news/company-news']
+NOR:
+  - [Euronext Oslo Børs, Exchange announcements, Comunicados de bolsa, 'https://newsweb.oslobors.no/']
+CHE:
+  - [SIX Swiss Exchange, Official notices and disclosure, Comunicados y documentos oficiales, 'https://www.six-group.com/en/market-data/news-tools.html']
+JPN:
+  - [JPX, Listed company search, Buscador de cotizadas, 'https://www.jpx.co.jp/english/listing/co-search/index.html']
+  - [TDnet, Japan Exchange Group disclosure system, Sistema de comunicados de la bolsa japonesa, 'https://www.jpx.co.jp/english/equities/listing/disclosure/tdnet/']
+AUS:
+  - [ASX, Market announcements by company, Comunicados por empresa, 'https://www.asx.com.au/markets/trade-our-cash-market/announcements']
+NZL:
+  - [NZX, Market announcements, Comunicados de bolsa, 'https://www.nzx.com/markets/NZSX/announcements']
+HKG:
+  - [HKEXnews, Search listed-company publications, Buscador de documentos de cotizadas, 'https://www.hkexnews.hk/search/titlesearch.xhtml']
+SGP:
+  - [SGX, Issuer announcements, Comunicados de emisores, 'https://www.sgx.com/stock-exchange/company-announcements']
+IND:
+  - [NSE, Corporate announcements including SME boards, Comunicados de empresas y del segmento de pymes, 'https://www.nseindia.com/companies-listing/corporate-filings-announcements']
+KAZ:
+  - [KASE, Company disclosures, Comunicados de empresas, 'https://kase.kz/en/issuers/']

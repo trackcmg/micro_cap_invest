@@ -1,0 +1,50 @@
+.reverse-dcf { max-width: 1160px; padding-top: clamp(32px, 5vw, 64px); padding-bottom: 70px; }
+.reverse-dcf [hidden] { display: none; }
+.dcf-intro { margin-bottom: clamp(22px, 4vw, 36px); }
+.dcf-back { color: var(--accent); font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; }
+.dcf-intro h1 { margin: 14px 0 8px; font-size: clamp(2.6rem, 6vw, 4.65rem); line-height: 1; letter-spacing: -.047em; }
+.dcf-intro .lead { margin: 0; }
+.dcf-workspace { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: 18px; }
+.dcf-inputs, .dcf-output, .dcf-sensitivity { min-width: 0; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--surface); padding: clamp(15px, 2.7vw, 24px); }
+.dcf-output { background: color-mix(in srgb, var(--surface), var(--accent-soft) 26%); }
+.dcf-panel-head { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 8px 14px; }
+.dcf-panel-head h2, .dcf-sensitivity h2 { font-size: clamp(1.62rem, 3vw, 2.13rem); line-height: 1.05; letter-spacing: -.023em; margin: 0; }
+.dcf-units, .dcf-sensitivity p { color: var(--ink-2); font-size: .83rem; margin: 9px 0 15px; }
+.dcf-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.dcf-form-grid label { display: grid; grid-template-rows: auto auto 1fr; align-items: start; gap: 5px; font-size: .8rem; font-weight: 600; }
+.dcf-form-grid small { color: var(--ink-2); font-size: .71rem; font-weight: 400; }
+.dcf-form-grid input, .dcf-share input { width: 100%; border: 1px solid var(--hair-2); border-radius: 7px; color: var(--ink); background: var(--paper); min-height: 41px; padding: 7px 9px; font: 400 1rem var(--sans); font-variant-numeric: tabular-nums; }
+.dcf-form-grid input:user-invalid { border-color: var(--neg); }
+.dcf-error { font-size: .83rem; color: var(--neg); margin: 10px 0 0; }
+.dcf-share { display: flex; flex-wrap: wrap; gap: 7px 11px; align-items: center; margin-top: 16px; }
+.dcf-share span[data-dcf-status] { color: var(--ink-2); font-size: .75rem; }
+.dcf-figure { margin: 10px 0 0; font: 500 clamp(2.6rem, 7vw, 4.8rem)/1 var(--serif); color: var(--accent); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.dcf-figure-caption { color: var(--ink-2); margin: 1px 0 13px; font-size: .8rem; }
+.dcf-facts { margin: 0 0 11px; padding: 11px 0; border-block: 1px solid var(--hair); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dcf-facts dt { color: var(--ink-2); font-size: .72rem; }
+.dcf-facts dd { margin: 3px 0 0; font: 500 clamp(1.15rem, 3vw, 1.5rem)/1.1 var(--serif); overflow-wrap: anywhere; }
+.dcf-output canvas { width: 100%; height: 139px; display: block; }
+.dcf-plot-legend { display: flex; flex-wrap: wrap; gap: 9px 16px; color: var(--ink-2); font-size: .74rem; margin-top: 5px; }
+.dcf-plot-legend > span { display: inline-flex; gap: 5px; align-items: center; }
+.dcf-plot-legend i { width: 16px; height: 0; border-top: 2px solid var(--accent); }
+.dcf-plot-legend > span:nth-child(2) i { border-top: 1px dashed var(--ink-2); }
+.dcf-sensitivity { margin-top: 18px; }
+.dcf-matrix { overflow-x: auto; }
+.dcf-matrix table { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.dcf-matrix td, .dcf-matrix th { min-width: 0; overflow-wrap: anywhere; text-align: center; padding: 9px 4px; }
+.dcf-matrix th { font-size: .74rem; color: var(--ink-2); font-weight: 600; }
+.dcf-matrix td { background: color-mix(in srgb, var(--surface), var(--accent) var(--heat, 0%)); border: 1px solid var(--hair); border-radius: 5px; }
+.dcf-matrix td[data-base] { border-color: var(--accent); font-weight: 700; }
+.dcf-matrix td[data-invalid] { background: var(--paper); color: var(--ink-2); }
+.dcf-method { margin-top: 24px; padding-top: 13px; border-top: 1px solid var(--hair); color: var(--ink-2); font-size: .86rem; }
+.dcf-method p { max-width: 85ch; }
+.dcf-method summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.dcf-method a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+
+@media (max-width: 780px) { .dcf-workspace { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .reverse-dcf { padding-inline: 14px; }
+  .dcf-matrix table { border-spacing: 2px; font-size: .74rem; }
+  .dcf-matrix th { font-size: .7rem; }
+  .dcf-matrix td, .dcf-matrix th { padding-inline: 2px; }
+}

@@ -34,12 +34,16 @@ jobs:
             if [ "$lookup_status" -ne 2 ]; then exit "$lookup_status"; fi
             git worktree add --detach "$data_dir" HEAD
             git -C "$data_dir" switch --orphan research-data
-            cp api/research-{balances,radar}.json "$data_dir/"
+            cp api/research-{balances,radar}.json api/atlas-market-data.json "$data_dir/"
           fi
 
           refresh_status=0
           node scripts/update-research.mjs "$data_dir" || refresh_status=$?
+          if [ "$(date -u +%d)" = '01' ] || [ "$GITHUB_EVENT_NAME" = 'workflow_dispatch' ] || [ ! -f "$data_dir/atlas-market-data.json" ]; then
+            node scripts/update-market-atlas.mjs "$data_dir" || refresh_status=$?
+          fi
           git -C "$data_dir" add research-balances.json research-radar.json
+          if [ -f "$data_dir/atlas-market-data.json" ]; then git -C "$data_dir" add atlas-market-data.json; fi
           if ! git -C "$data_dir" diff --cached --quiet; then
             git -C "$data_dir" -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \

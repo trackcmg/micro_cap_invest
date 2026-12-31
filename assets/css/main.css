@@ -154,7 +154,8 @@ html:not([data-lang]) .lang-es { display: none !important; }
 }
 
 @media (max-width: 420px) {
-  .brand-name { font-size: 14px; }
+  .brand { min-width: 0; flex-shrink: 1; }
+  .brand-name { font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
   .brand-mark { width: 26px; height: 26px; }
   .header-inner { gap: 6px; padding: 0 8px; }
   .header-actions { gap: 6px; }
