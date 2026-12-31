@@ -13,7 +13,7 @@ const quarterParts = number => [Math.floor(number / 4), number % 4 + 1];
 const accession = /^\d{10}-\d{2}-\d{6}$/;
 let lastStart = 0;
 
-async function request(url, optional = false) {
+async function request(url, unavailableStatuses = []) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const now = Date.now();
     lastStart = Math.max(now, lastStart + 180);
@@ -31,7 +31,7 @@ async function request(url, optional = false) {
     }
     if (response.ok) return response;
     await response.body?.cancel();
-    if (response.status === 404 && optional) return null;
+    if (unavailableStatuses.includes(response.status)) return null;
     if (attempt < 2 && (response.status === 429 || response.status >= 500)) {
       await sleep(2500 * (attempt + 1));
       continue;
@@ -162,7 +162,7 @@ async function resolveFiling(candidates, previous, companies) {
     if (!issuer) {
       for (const candidate of candidates) {
         const path = `${candidate.archiveCik}/${candidate.accn.replaceAll('-', '')}/${candidate.accn}`;
-        const response = await request(`${sec}/Archives/edgar/data/${path}-index-headers.html`, true);
+        const response = await request(`${sec}/Archives/edgar/data/${path}-index-headers.html`, [404]);
         if (!response) continue;
         issuer = parseOwnershipHeader(await response.text());
         if (!issuer) throw new Error(`Missing ownership subject in ${candidate.accn}`);
@@ -189,8 +189,12 @@ async function radar(companies) {
   for (let number = quarter(new Date(cutoff)); number <= quarter(today); number++) {
     const [year, part] = quarterParts(number);
     const earlyQuarter = number === quarter(today) && today.getUTCMonth() % 3 === 0 && today.getUTCDate() <= 7;
-    const response = await request(`${sec}/Archives/edgar/full-index/${year}/QTR${part}/master.idx`, earlyQuarter);
-    if (!response) continue;
+    // EDGAR can return 403 for a quarter that has no index yet.
+    const response = await request(`${sec}/Archives/edgar/full-index/${year}/QTR${part}/master.idx`, earlyQuarter ? [403, 404] : []);
+    if (!response) {
+      console.log(`SEC master index for ${year} Q${part} is not available yet`);
+      continue;
+    }
     const index = parseIndex(new TextDecoder('windows-1252').decode(await response.arrayBuffer()), cutoff);
     for (const [accn, candidates] of index.groups) groups.set(accn, candidates);
     if (index.through > through) through = index.through;
