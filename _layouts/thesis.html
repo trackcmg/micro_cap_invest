@@ -21,6 +21,11 @@ layout: default
     {% if page.description != blank %}
     <p class="article-lead">{{ page.description }}</p>
     {% endif %}
+    {% if page.latest_update %}
+    <p class="article-update">
+      <a href="#{{ page.latest_update.anchor | escape }}">{{ page.latest_update.label | escape }} ↓</a>
+    </p>
+    {% endif %}
 
     <dl class="article-meta">
       {% if page.date %}

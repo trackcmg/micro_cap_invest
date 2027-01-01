@@ -9,6 +9,10 @@ sector: "Environmental services"
 market_cap: "~C$90M"
 description: "Tratamiento de aguas de mina con tecnología propia: cómo los proyectos pueden convertirse en contratos operativos de largo plazo y qué riesgos vigilar."
 image: /assets/theses/BQE.V/sites_footprint.png
+last_modified_at: 2027-01-01
+latest_update:
+  anchor: bqe-q3-2026
+  label: "Actualización de ingresos recurrentes del tercer trimestre de 2026"
 substack: "https://microequityresearch.substack.com/p/bqe-water-contracted-for-the-life"
 ---
 *Publicado en julio de 2026. Capitalización en el momento de publicación ~C$90M; ~1.30M de acciones; caja neta ~C$19M. Razonamiento en valor de empresa y owner's earnings — sin EBITDA.*
@@ -137,3 +141,18 @@ Una pérdida permanente de capital desde ~C$90M exige que Eagle desaparezca sin 
 - **La reversión del mix en 2026**: el primer año completo en que Britannia, Nunavik, la fundición de Quebec y las tarifas de soporte de Wharf reporten juntas debería llevar el ingreso recurrente a un récord, y zanjar la cuestión del mix de 2025 en los números y no en el argumento.
 - **Ejecución del SART de Hudbay**: la primera planta SART de Canadá como caso de referencia para las minas de oro canadienses con interferencia de metales base.
 - **Cuatro emplazamientos del pipeline** convirtiendo a acuerdos de operación a lo largo de 2026.
+
+## Actualización de ingresos recurrentes del tercer trimestre de 2026
+{: #bqe-q3-2026}
+
+*Añadido el 1 de enero de 2027. BQE Water publicó estos resultados trimestrales el 27 de noviembre de 2026.*
+
+Los servicios operativos recurrentes generaron **4,96 M CAD**, frente a **2,33 M CAD** en el mismo trimestre del año anterior. Su peso en los ingresos trimestrales subió del **25 % al 40 %**, y los ingresos del trimestre pasaron de 9,32 a 12,27 M CAD. [Resultados trimestrales de BQE Water](https://bqewater.com/press-release/bqe-water-reports-q3-2026-results/)
+
+![Ingresos trimestrales de BQE Water por tipo de servicio. La operación recurrente de plantas pasó de 2,33 a 4,96 millones de dólares canadienses entre el tercer trimestre de 2025 y el de 2026.](/assets/theses/BQE.V/q3-revenue-mix-es.png)
+
+*Fuente: resultados del tercer trimestre de 2026 de BQE Water. Los totales y las categorías se redondean por separado.*
+
+Hasta septiembre, los servicios operativos recurrentes subieron de 5,44 a **10,01 M CAD**. Los ingresos totales de los nueve meses cayeron de 28,04 a **26,32 M CAD**, y el beneficio neto bajó a **4,27 M CAD**. La composición de los ingresos evoluciona en la dirección que anticipaba la tesis. En los resultados anuales me fijaré en cuánto de ese cambio llega al beneficio y a la caja.
+
+En diciembre BQE renovó la autorización para recomprar hasta **65.243 acciones**, aproximadamente el 5 % de las acciones en circulación a 1 de diciembre. La cifra que seguiré en los próximos comunicados es la de las compras efectivas. [Comunicado de recompra](https://bqewater.com/press-release/bqe-water-announces-renewal-of-normal-course-issuer-bid-dec2026/) · [Agenda de resultados]({{ '/tools/results-calendar/' | relative_url }})

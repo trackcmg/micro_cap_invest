@@ -1,0 +1,29 @@
+---
+layout: null
+permalink: /api/results-calendar.ics
+sitemap: false
+---
+{%- assign lf = '%0A' | url_decode -%}
+{%- assign crlf = '%0D%0A' | url_decode -%}
+{%- assign calendar = site.data.research_calendar -%}
+{%- assign events = calendar.events | sort: 'date' -%}
+{%- capture ical -%}
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MicroEquityResearch//Research Dates//EN
+CALSCALE:GREGORIAN
+{% for event in events -%}
+{% unless event.tentative -%}
+BEGIN:VEVENT
+UID:{{ event.id }}@microequityresearch.com
+DTSTAMP:{{ calendar.reviewed | remove: '-' }}T000000Z
+SEQUENCE:{{ calendar.reviewed | remove: '-' }}
+DTSTART;VALUE=DATE:{{ event.date | remove: '-' }}
+SUMMARY:{{ event.company }} - {{ event.en }}
+URL:{{ '/tools/results-calendar/' | absolute_url }}
+END:VEVENT
+{% endunless -%}
+{% endfor -%}
+END:VCALENDAR
+{%- endcapture -%}
+{{ ical | strip | split: lf | join: crlf }}{{ crlf -}}

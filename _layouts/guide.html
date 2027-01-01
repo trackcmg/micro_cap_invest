@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<section class="container research-guide">
+  <a class="btn btn-ghost btn-sm guide-back" href="{{ '/tools/' | relative_url }}"><span class="lang-en">← Tools</span><span class="lang-es">← Herramientas</span></a>
+  <article>
+    <header class="guide-intro">
+      <h1><span class="lang-en">{{ page.title | escape }}</span><span class="lang-es">{{ page.title_es | escape }}</span></h1>
+      <p class="lead"><span class="lang-en">{{ page.description | escape }}</span><span class="lang-es">{{ page.description_es | escape }}</span></p>
+    </header>
+    <div class="prose guide-copy">{{ content }}</div>
+  </article>
+  {% include newsletter.html %}
+</section>

@@ -9,6 +9,10 @@ sector: "Environmental services"
 market_cap: "~C$90m"
 description: "Proprietary mine-water treatment technology: how projects can become long-term operating contracts, and the risks to monitor."
 image: /assets/theses/BQE.V/sites_footprint.png
+last_modified_at: 2027-01-01
+latest_update:
+  anchor: bqe-q3-2026
+  label: "Q3 2026 update on recurring revenue"
 substack: "https://microequityresearch.substack.com/p/bqe-water-contracted-for-the-life"
 ---
 *Published July 2026. Market cap at publication ~C$90m; ~1.30m shares; net cash ~C$19m. Reasoning in enterprise value and owner's earnings — no EBITDA.*
@@ -137,3 +141,18 @@ A permanent capital loss from ~C$90m requires Eagle to disappear without replace
 - **The 2026 mix reversal**: the first full year in which Britannia, Nunavik, the Quebec smelter and the Wharf support fees all report together should take recurring revenue to a record, and settle the 2025 mix question in the numbers rather than in argument.
 - **Hudbay SART execution**: Canada's first SART plant as the reference case for Canadian gold mines with base-metal interference.
 - **Four pipeline sites** converting to operations agreements through 2026.
+
+## Q3 2026 update on recurring revenue
+{: #bqe-q3-2026}
+
+*Added 1 January 2027. BQE Water published these quarterly results on 27 November 2026.*
+
+Recurring operational services generated **C$4.96m**, up from **C$2.33m** in the same quarter a year earlier. Their share of quarterly revenue rose from **25% to 40%**, while total quarterly revenue rose from C$9.32m to C$12.27m. [BQE Water Q3 results](https://bqewater.com/press-release/bqe-water-reports-q3-2026-results/)
+
+![BQE Water Q3 revenue mix, in Canadian dollars. Recurring plant operations grew from C$2.33m in 2025 to C$4.96m in 2026.](/assets/theses/BQE.V/q3-revenue-mix-en.png)
+
+*Source: BQE Water’s Q3 2026 results. Totals and categories are rounded independently.*
+
+Through September, recurring operational services rose to **C$10.01m** from C$5.44m. Total nine-month revenue fell to **C$26.32m** from C$28.04m, and net income fell to **C$4.27m**. The mix is moving in the direction the thesis anticipated. At the full-year print, I’ll look for how much of that shift comes through in profit and cash.
+
+In December BQE renewed its buyback authorization for up to **65,243 shares**, about 5% of shares outstanding at December 1. Actual purchases are the figure to track in subsequent filings. [Buyback announcement](https://bqewater.com/press-release/bqe-water-announces-renewal-of-normal-course-issuer-bid-dec2026/) · [Results calendar]({{ '/tools/results-calendar/' | relative_url }})

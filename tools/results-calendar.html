@@ -1,0 +1,67 @@
+---
+layout: default
+title: Results and catalyst calendar
+description: Follow issuer-announced dates and the next events for companies covered by MicroEquityResearch. Download the dated entries as a calendar file.
+permalink: /tools/results-calendar/
+page_css: /assets/css/results-calendar.css
+---
+
+{% assign calendar = site.data.research_calendar %}
+{% assign events = calendar.events | sort: 'date' %}
+<section class="container results-calendar">
+  {% include tool-nav.html %}
+  <header class="calendar-intro">
+    <h1><span class="lang-en">Results and catalyst calendar</span><span class="lang-es">Agenda de resultados y catalizadores</span></h1>
+    <p class="lead"><span class="lang-en">Track the next disclosures for companies covered in my investment theses.</span><span class="lang-es">Sigue los próximos comunicados de las empresas que analizo en mis tesis.</span></p>
+  </header>
+
+  <section class="calendar-panel" aria-labelledby="calendar-dates">
+    <div class="calendar-panel-head">
+      <div>
+        <h2 id="calendar-dates"><span class="lang-en">Announced dates</span><span class="lang-es">Fechas anunciadas</span></h2>
+        <p><span class="lang-en">Sources checked</span><span class="lang-es">Fuentes revisadas el</span> <time datetime="{{ calendar.reviewed }}" data-date="{{ calendar.reviewed }}">{{ calendar.reviewed }}</time></p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="{{ '/api/results-calendar.ics' | relative_url }}" download><span class="lang-en">Download calendar (.ics)</span><span class="lang-es">Descargar calendario (.ics)</span></a>
+    </div>
+    <ul class="calendar-list">
+      {% for event in events %}
+      <li class="calendar-event">
+        <time datetime="{{ event.date }}" data-date="{{ event.date }}">{{ event.date }}</time>
+        <div>
+          <strong>{{ event.company | escape }}</strong>
+          <p><span class="lang-en">{{ event.en | escape }}</span><span class="lang-es">{{ event.es | escape }}</span></p>
+          {% if event.tentative %}<p class="calendar-state"><span class="lang-en">Provisional</span><span class="lang-es">Provisional</span></p>{% endif %}
+        </div>
+        <div class="calendar-links">
+          <a href="{{ event.source | escape }}"><span class="lang-en">Issuer source ↗</span><span class="lang-es">Fuente oficial ↗</span></a>
+          <a class="lang-en" href="{{ '/thesis/' | append: event.thesis | append: '/' | relative_url }}">Thesis →</a>
+          <a class="lang-es" href="{{ '/tesis/' | append: event.thesis | append: '/' | relative_url }}">Tesis →</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="calendar-footnote lang-en">Issuers can revise their dates. The download includes dates on the calendar without a provisional label and imports them as all-day entries.</p>
+    <p class="calendar-footnote lang-es">Los emisores pueden cambiar las fechas. La descarga incluye las fechas publicadas sin etiqueta de provisional y las importa como eventos de día completo.</p>
+  </section>
+
+  <section class="calendar-panel" aria-labelledby="calendar-watch">
+    <div class="calendar-panel-head">
+      <h2 id="calendar-watch"><span class="lang-en">What I’m watching next</span><span class="lang-es">Qué vigilo a continuación</span></h2>
+      <p class="lang-en">Waiting for a verified date</p><p class="lang-es">Fecha pendiente de verificar</p>
+    </div>
+    <ul class="calendar-list">
+      {% for item in calendar.watch %}
+      <li class="calendar-event calendar-watch">
+        <strong>{{ item.company | escape }}</strong>
+        <p><span class="lang-en">{{ item.en | escape }}</span><span class="lang-es">{{ item.es | escape }}</span></p>
+        <div class="calendar-links">
+          <a href="{{ item.source | escape }}"><span class="lang-en">Issuer source ↗</span><span class="lang-es">Fuente oficial ↗</span></a>
+          <a class="lang-en" href="{{ '/thesis/' | append: item.thesis | append: '/' | relative_url }}">Thesis →</a>
+          <a class="lang-es" href="{{ '/tesis/' | append: item.thesis | append: '/' | relative_url }}">Tesis →</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% include newsletter.html %}
+</section>

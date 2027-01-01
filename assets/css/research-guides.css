@@ -1,0 +1,12 @@
+.research-guide { max-width: 900px; padding-top: clamp(32px, 6vw, 64px); padding-bottom: 65px; }
+.guide-back { margin-bottom: 22px; }
+.guide-intro { margin-bottom: 30px; }
+.guide-intro h1 { font-size: clamp(2.4rem, 5.8vw, 4.3rem); line-height: 1.03; letter-spacing: -.042em; margin: 0 0 13px; }
+.guide-intro .lead { max-width: 660px; margin: 0; }
+.guide-copy { max-width: 74ch; }
+.guide-copy h2 { margin-top: 1.5em; }
+.guide-next { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 15px; padding: 18px; margin-top: 28px; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--surface); }
+.guide-next a.btn { color: var(--accent-ink); text-decoration: none; }
+.guide-next a.btn:hover { background: var(--accent); }
+.guide-copy .guide-example { padding: 15px 20px; margin: 20px 0; border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--accent-soft); }
+.guide-example p:last-child { margin-bottom: 0; }

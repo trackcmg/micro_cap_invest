@@ -10,6 +10,10 @@ sector: "Automotive"
 market_cap: "€7.5bn"
 description: "Una tesis de suma de partes: activos financieros, negocio industrial y los descuentos necesarios para valorar Renault sin contar dos veces el mismo capital."
 image: /assets/theses/RNO/sotp_bridge.png
+last_modified_at: 2027-01-01
+latest_update:
+  anchor: renault-q3-2026
+  label: "Actualización del tercer trimestre de 2026 y qué vigilar en febrero"
 substack: "https://microequityresearch.substack.com/p/renault-group-paying-75bn-for-11bn"
 ---
 
@@ -147,3 +151,14 @@ A €7.5bn, el negocio industrial cotiza por debajo de cero. Una pérdida perman
 - Rampa del Twingo E-Tech y la ola de producto 2026–27 defendiendo el segmento B.
 - Cumplimiento del plan internacional: volúmenes del Kardian y exportaciones indias escalando hacia el objetivo de €2bn.
 - Cada trimestre de FCF cumplido encogiendo la narrativa de "trampa de valor".
+
+## Actualización del tercer trimestre de 2026 y qué vigilar en febrero
+{: #renault-q3-2026}
+
+*Añadido el 1 de enero de 2027. Renault publicó los ingresos del tercer trimestre el 29 de octubre de 2026.*
+
+Los ingresos del grupo alcanzaron **11.600 M€** en el trimestre, un **1,5 % más en términos publicados** y un **1,4 % más a tipo de cambio constante**. La dirección mantuvo sus objetivos anuales de margen operativo en torno al 5,5 % y flujo de caja libre de automoción en torno a 1.000 M€. [Comunicado de ingresos del tercer trimestre](https://media.renaultgroup.com/renault-group-delivers-resilient-q3-revenue-and-confirms-its-2026-financial-guidance?lang=eng)
+
+En el primer semestre, Renault registró **653 M€ de flujo de caja libre de automoción**, incluidos **250 M€ de dividendo de Mobilize Financial Services**, y **6.600 M€ de caja neta de automoción** a 30 de junio. El dividendo representó aproximadamente el 38 % de ese flujo de caja semestral. [Resultados del primer semestre](https://media.renaultgroup.com/renault-group-delivers-robust-performance-confirms-its-2026-fy-guidance-and-rapidly-implements-futuready/?lang=eng)
+
+La próxima cita es el **18 de febrero de 2027**, fecha anunciada para los resultados anuales. Me fijaré en el circulante y en la caja que genera el negocio industrial al separar el dividendo de la financiera. Esa distinción importa al valorar los dos negocios por separado. [Agenda de resultados]({{ '/tools/results-calendar/' | relative_url }})

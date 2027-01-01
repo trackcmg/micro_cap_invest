@@ -1,0 +1,67 @@
+reviewed: "2027-01-01"
+events:
+  - id: renault-fy-2026
+    company: Renault Group
+    date: "2027-02-18"
+    en: FY 2026 results
+    es: Resultados anuales de 2026
+    thesis: rno
+    source: https://www.renaultgroup.com/en/finance/calendar-contacts/
+  - id: renault-q1-2027
+    company: Renault Group
+    date: "2027-04-27"
+    en: Q1 2027 revenue
+    es: Ingresos del primer trimestre de 2027
+    thesis: rno
+    source: https://www.renaultgroup.com/en/finance/calendar-contacts/
+  - id: renault-agm-2027
+    company: Renault Group
+    date: "2027-04-29"
+    en: Annual general meeting
+    es: Junta general de accionistas
+    thesis: rno
+    source: https://media.renaultgroup.com/information-on-the-date-of-the-next-annual-general-meeting-of-renault-sa-518420/?lang=eng
+    tentative: true
+  - id: renault-q3-2027
+    company: Renault Group
+    date: "2027-10-28"
+    en: Q3 2027 revenue
+    es: Ingresos del tercer trimestre de 2027
+    thesis: rno
+    source: https://www.renaultgroup.com/en/finance/calendar-contacts/
+watch:
+  - company: BQE Water
+    thesis: bqe-v
+    en: FY 2026 results and revenue from plant operations
+    es: Resultados de 2026 e ingresos de operación de plantas
+    source: https://bqewater.com/press-releases/
+  - company: Exor
+    thesis: exo-as
+    en: FY 2026 results and the next reported NAV
+    es: Resultados de 2026 y próximo NAV publicado
+    source: https://exor.com/pages/investors-media/events-and-presentations/corporate-calendar
+  - company: Kaspi.kz
+    thesis: kspi
+    en: FY 2026 results, funding costs and credit losses
+    es: Resultados de 2026, coste de financiación y pérdidas crediticias
+    source: https://ir.kaspi.kz/
+  - company: Northern Bear
+    thesis: ntbr-l
+    en: Trading update, operating cash and receivables
+    es: Actualización de actividad, caja operativa y cobros
+    source: https://northernbearplc.com/investor-relations/
+  - company: Spectra Systems
+    thesis: spsy-l
+    en: Annual results and new contract announcements
+    es: Resultados anuales y anuncios de nuevos contratos
+    source: https://www.spsy.com/investor-relations/regulatory-news/
+  - company: Zoomd Technologies
+    thesis: zomd-v
+    en: FY 2026 results and changes in operating margin
+    es: Resultados de 2026 y evolución del margen operativo
+    source: https://zoomd.com/investors-relations/
+  - company: Alpha Metallurgical Resources
+    thesis: amr
+    en: FY 2026 results, realized price and cost per ton
+    es: Resultados de 2026, precio realizado y coste por tonelada
+    source: https://www.alphametresources.com/news_articles/alpha-announces-financial-results-for-third-quarter-2026/

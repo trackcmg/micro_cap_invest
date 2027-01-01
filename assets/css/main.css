@@ -160,7 +160,7 @@ html:not([data-lang]) .lang-es { display: none !important; }
 }
 
 .site-nav { flex-shrink: 0; margin-inline: auto; }
-.tool-nav { width: fit-content; max-width: 100%; margin-bottom: clamp(19px, 3vw, 30px); }
+.tool-nav { width: fit-content; max-width: 100%; flex-wrap: wrap; margin-bottom: clamp(19px, 3vw, 30px); }
 
 .site-nav a, .tool-nav a {
   display: inline-flex; align-items: center; justify-content: center;
@@ -186,7 +186,7 @@ html:not([data-lang]) .lang-es { display: none !important; }
 .header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-shrink: 0; }
 
 @media (max-width: 520px) {
-  .tool-nav { width: 100%; flex-wrap: wrap; }
+  .tool-nav { width: 100%; }
   .tool-nav a { flex: 1 1 28%; min-width: 0; min-height: 40px; padding-inline: 6px; }
 }
 
@@ -701,6 +701,8 @@ html[data-lang="es"] .lang-option[data-set-lang="es"] .lang-check { opacity: 1; 
 .article-altlang { margin: 18px 0 0; font-size: 13.5px; }
 .article-altlang a { color: var(--accent); text-decoration: none; font-weight: 500; }
 .article-altlang a:hover { text-decoration: underline; }
+.article-update { margin: 18px 0; font-size: .9rem; }
+.article-update a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 
 .article-cta { margin: 40px 0 8px; }
 

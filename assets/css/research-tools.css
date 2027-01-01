@@ -9,6 +9,12 @@
 .research-card h2 { font-size: clamp(1.7rem, 3vw, 2.45rem); margin: 0; }
 .research-card p { color: var(--ink-2); margin: 10px 0 24px; }
 .research-card .btn { margin-top: auto; }
+.research-resources { margin-top: clamp(32px, 6vw, 60px); }
+.research-resources h2 { margin: 0 0 14px; }
+.research-resource-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+.research-resource-list li { padding: 16px; border-top: 1px solid var(--hair); }
+.research-resource-list a { font-weight: 650; color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
+.research-resource-list p { margin: 6px 0 0; font-size: .88rem; color: var(--ink-2); }
 .research-panel { padding: clamp(14px, 2.5vw, 24px); }
 .research-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; }
 .research-filters label { flex: 1 1 135px; display: grid; gap: 5px; font-size: .8rem; font-weight: 600; }
