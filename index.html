@@ -24,7 +24,6 @@ page_js: /assets/js/home.js
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="{{ '/theses/' | relative_url }}" data-i18n="home.cta">Read the theses</a>
-        <a class="btn btn-ghost" href="{{ '/tools/blind-thesis/' | relative_url }}"><span class="lang-en">Play Blind Thesis</span><span class="lang-es">Jugar a Blind Thesis</span></a>
         {% if site.newsletter_url != blank %}<a class="btn btn-substack" href="{{ site.newsletter_url | escape }}" target="_blank" rel="noopener"><span class="lang-en">Subscribe on Substack</span><span class="lang-es">Suscribirme en Substack</span><span aria-hidden="true">↗</span></a>{% endif %}
         {% if site.twitter_url and site.twitter_url != "" %}<a class="btn btn-x" href="{{ site.twitter_url }}" target="_blank" rel="noopener">X</a>{% endif %}
       </div>
