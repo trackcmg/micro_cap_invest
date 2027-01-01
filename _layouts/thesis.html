@@ -23,6 +23,13 @@ layout: default
     {% endif %}
     {% if page.latest_update %}
     <p class="article-update">
+      {% if page.last_modified_at %}
+      {% assign update_date = page.last_modified_at | date: '%Y-%m-%d' %}
+      <span class="article-update-date">
+        {% if page.lang == 'es' %}Última actualización{% else %}Latest update{% endif %} ·
+        <time datetime="{{ update_date }}" data-date="{{ update_date }}">{{ page.last_modified_at | date: '%-d %b %Y' }}</time>
+      </span>
+      {% endif %}
       <a href="#{{ page.latest_update.anchor | escape }}">{{ page.latest_update.label | escape }} ↓</a>
     </p>
     {% endif %}

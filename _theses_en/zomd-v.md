@@ -9,10 +9,15 @@ sector: "MarTech"
 market_cap: "~C$49m"
 description: "Available cash and a performance-marketing recovery, weighed against customer concentration and capital allocation risk. Includes a Q2 2026 update."
 image: /assets/theses/ZOMD.V/cash_vs_marketcap.png
+last_modified_at: 2026-09-09
+latest_update:
+  anchor: update--9-september-2026
+  label: "Q2 2026 results update"
 substack: "https://microequityresearch.substack.com/p/zoomd-technologies-a-cash-floor-and"
 ---
 
 ## Update · 9 September 2026
+{: #update--9-september-2026}
 
 The [official Q2 2026 results, published on 31 August](https://zoomd.com/zoomd-q2-2026-financial-results/), report **US$7.7M revenue** (+11% versus Q1, but −61% year on year) and **US$22.6M cash**, with no bank debt.
 

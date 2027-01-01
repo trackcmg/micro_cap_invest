@@ -332,7 +332,29 @@ html[data-lang="es"] .lang-option[data-set-lang="es"] .lang-check { opacity: 1; 
 .num, .tnum { font-variant-numeric: tabular-nums; }
 
 /* ── Hero (home) ────────────────────────────────────────────── */
-.hero { padding: 88px 0 56px; }
+.hero { padding: clamp(42px, 7vw, 88px) 0 56px; }
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+.hero-picks { display: grid; gap: 12px; }
+.hero-pick {
+  display: grid; gap: 5px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.hero-pick:hover { border-color: var(--accent); }
+.hero-pick-label { color: var(--accent); font-size: 12px; font-weight: 600; }
+.hero-pick-title { font-family: var(--serif); font-size: 23px; line-height: 1.15; }
+.hero-pick-summary { color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .hero-layout { grid-template-columns: minmax(0, 1fr); }
+}
 
 .hero h1 {
   font-family: var(--serif); font-weight: 500;
@@ -701,7 +723,11 @@ html[data-lang="es"] .lang-option[data-set-lang="es"] .lang-check { opacity: 1; 
 .article-altlang { margin: 18px 0 0; font-size: 13.5px; }
 .article-altlang a { color: var(--accent); text-decoration: none; font-weight: 500; }
 .article-altlang a:hover { text-decoration: underline; }
-.article-update { margin: 18px 0; font-size: .9rem; }
+.article-update {
+  display: grid; gap: 2px; margin: 18px 0; padding: 10px 14px;
+  background: var(--accent-soft); border-radius: var(--radius-sm); font-size: .9rem;
+}
+.article-update-date { color: var(--ink-2); }
 .article-update a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 
 .article-cta { margin: 40px 0 8px; }

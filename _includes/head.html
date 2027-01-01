@@ -23,7 +23,12 @@
       }
     })();
   </script>
-  {% seo %}
+  {% if page.url == '/' %}
+    <title>{{ site.title | escape }} | {{ page.title | escape }}</title>
+    {% seo title=false %}
+  {% else %}
+    {% seo %}
+  {% endif %}
 
   {%- comment -%}
     Language alternates. On a thesis these point at the other language version,

@@ -9,10 +9,15 @@ sector: "MarTech"
 market_cap: "~C$49M"
 description: "Caja disponible y recuperación del marketing de resultados, frente a concentración de clientes y riesgo de asignación de capital. Incluye una nota sobre Q2 2026."
 image: /assets/theses/ZOMD.V/cash_vs_marketcap.png
+last_modified_at: 2026-09-09
+latest_update:
+  anchor: actualización--9-de-septiembre-de-2026
+  label: "Actualización de resultados del segundo trimestre de 2026"
 substack: "https://microequityresearch.substack.com/p/zoomd-technologies-a-cash-floor-and"
 ---
 
 ## Actualización · 9 de septiembre de 2026
+{: #actualización--9-de-septiembre-de-2026}
 
 Los [resultados oficiales de Q2 2026, publicados el 31 de agosto](https://zoomd.com/zoomd-q2-2026-financial-results/), muestran ingresos de **US$7,7M** (+11% frente a Q1, pero −61% interanual) y **US$22,6M de caja**, sin deuda bancaria.
 
