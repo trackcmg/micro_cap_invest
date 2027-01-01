@@ -59,3 +59,14 @@
   .research-filters .research-search { flex-basis: 100%; }
   .research-table th, .research-table td { padding: 8px; }
 }
+.blind-thesis-promo {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+  background: var(--accent-soft);
+}
+.research-card.blind-thesis-promo p { margin-bottom: 0; }
+.research-card.blind-thesis-promo .btn { margin-top: 0; }
